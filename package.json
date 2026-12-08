@@ -1,0 +1,14 @@
+{
+  "name": "flower-garden-ar",
+  "version": "1.0.0",
+  "description": "Enchanted Flower Garden live interactive camera AR web application",
+  "private": true,
+  "type": "module",
+  "main": "backend/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js"
+  }
+}

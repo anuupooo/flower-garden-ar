@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enchanted Flower Garden — Live AR Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <video id="webcam" playsinline autoplay muted></video>
+    <canvas id="stage"></canvas>
+
+    <!-- Startup / Permission Overlay -->
+    <div id="overlay" class="overlay">
+      <div class="welcome-card">
+        <div class="badge-row">
+          <img src="assets/bow.png" alt="Pink Bow" class="preview-sprite pixel" />
+          <img src="assets/lily.png" alt="Blue Lily" class="preview-sprite pixel" />
+          <img src="assets/rose.png" alt="Red Rose" class="preview-sprite pixel" />
+          <img src="assets/tulip.png" alt="Pink Tulip" class="preview-sprite pixel" />
+        </div>
+        <h1>Enchanted Flower Garden</h1>
+        <div class="cta-group">
+          <button id="start-btn" class="btn-primary">Start Live Camera</button>
+          <button id="demo-btn" class="btn-secondary">Preview in Demo Mode</button>
+        </div>
+        <p id="status-msg" class="status-msg hidden"></p>
+      </div>
+    </div>
+
+    <!-- Top Compact HUD -->
+    <header id="hud-top" class="hud-top hidden">
+      <div class="brand-pill">
+        <span class="live-dot" id="live-dot"></span>
+        <span class="brand-title">Flower Garden Live</span>
+      </div>
+      <div class="stats-pill" id="stats-pill">
+        <span id="stat-faces" title="Detected heads with twin bows">🎀 0</span>
+        <span class="sep">·</span>
+        <span id="stat-fingers" title="Active finger branches">🌿 0</span>
+        <span class="sep">·</span>
+        <span id="stat-fps">60 FPS</span>
+      </div>
+    </header>
+
+    <!-- Loading Toast for AI Models -->
+    <div id="model-toast" class="model-toast hidden">
+      <div class="spinner"></div>
+      <span id="model-toast-text">Loading hand &amp; head tracking models…</span>
+    </div>
+
+    <!-- Bottom Controls Dock -->
+    <footer id="hud-bottom" class="hud-bottom hidden">
+      <div class="dock">
+        <button id="btn-music" class="dock-btn" title="Play or pause soft garden music">
+          <span class="icon">🎵</span>
+          <span class="label" id="music-label">Music</span>
+        </button>
+        <button id="btn-palette" class="dock-btn" title="Cycle garden color mode">
+          <span class="icon">🎨</span>
+          <span class="label" id="palette-label">Rainbow</span>
+        </button>
+        <button id="btn-depth" class="dock-btn" title="Layer butterflies behind you (uses extra GPU)">
+          <span class="icon">🦋</span>
+          <span class="label">Bg Layer</span>
+        </button>
+        <button id="btn-bows" class="dock-btn active" title="Toggle automatic head bows">
+          <span class="icon">🎀</span>
+          <span class="label">Auto Bows</span>
+        </button>
+        <button id="btn-mirror" class="dock-btn active" title="Mirror camera horizontally">
+          <span class="icon">🪞</span>
+          <span class="label">Mirror</span>
+        </button>
+        <button id="btn-clear" class="dock-btn" title="Clear planted garden branches">
+          <span class="icon">🧹</span>
+          <span class="label">Clear</span>
+        </button>
+        <button id="btn-snap" class="dock-btn accent" title="Capture a photo snapshot">
+          <span class="icon">📸</span>
+          <span class="label">Snapshot</span>
+        </button>
+        <button id="btn-demo-toggle" class="dock-btn" title="Toggle simulated garden demo">
+          <span class="icon">✨</span>
+          <span class="label" id="demo-label">Demo</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
